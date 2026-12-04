@@ -13,9 +13,10 @@ st.write(
     f"Weights: [{REPO}](https://huggingface.co/{REPO}). Encoder: distilbert-base-uncased (Apache-2.0)."
 )
 st.warning(
-    "Honest limits: binary toxic / not toxic only, English only, trained on a small balanced subset, so the score is "
+    "Honest limits: binary toxic / not toxic only, English only, trained on 60,000 Civil Comments, so the score is "
     "not a calibrated probability and it makes mistakes both ways (it can flag harmless text and miss subtle abuse). "
-    "Numbers in the README come from a small development slice, not a held-out benchmark. Not for moderation decisions."
+    "On a held-out balanced test of 10,000 comments F1 is 0.89; on real-world mix (about 8% toxic) precision is only "
+    "0.37 at the 0.5 cutoff, so many flags are false alarms. Not for moderation decisions."
 )
 
 
